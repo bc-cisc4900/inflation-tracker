@@ -298,7 +298,7 @@
 
   <section class="summary" id="summary">
     <h2>Monthly Price Summary</h2>
-    <p class="desc">Average price per item across all stores, shown by month from oldest to newest. Narrow by store or item, then export the view as a CSV.</p>
+    <p class="desc">Average price per item across all stores, shown by month from oldest to newest. Narrow by store or item, then export the view as an Excel file.</p>
 
     <div class="filters">
       <select id="storeFilter" aria-label="Filter by store"><option value="">All stores (average)</option></select>
@@ -307,7 +307,7 @@
       <select id="toMonth" aria-label="To month"><option value="">To: latest</option></select>
       <div class="spacer"></div>
       <button class="export" id="resetBtn" style="background:transparent;color:var(--ink);border:1px solid var(--ink);">Reset</button>
-      <button class="export" id="exportBtn">Export CSV</button>
+      <button class="export" id="exportBtn">Export Excel</button>
     </div>
 
     <div class="table-scroll">
@@ -339,7 +339,7 @@
         <li>Kenneth Ouy - Data Collection, Frontend Developer</li>
         <li>Lejla Lukacevic- Data Collection, QA </li>
         <li>Seth Fernandez - Data Collection, Backend Developer</li>
-        
+           
       </ul>
     </div>
 
@@ -363,6 +363,7 @@
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
   // ─────────────────────────────────────────────────────────
   // Live data wiring for BC Basket — mirrors the API contract
@@ -494,30 +495,49 @@
     });
   }
 
-  function exportCSV() {
+  function exportExcel() {
+    if (typeof XLSX === "undefined") {
+      alert("Excel library failed to load. Check your connection and refresh.");
+      return;
+    }
+
     const store = storeFilter.value;
     const search = itemSearch.value.trim();
     const lookup = buildLookup(store, search);
     const items = Object.keys(lookup).sort();
     const range = monthsInRange();
-    const header = ["Item", ...range.map(monthLabel), "Annual Avg"];
-    const lines = [header.join(",")];
+    const round2 = v => (v === null ? null : Math.round(v * 100) / 100);
+
+    // Build rows as arrays; prices stay real numbers so Excel can sum/chart them
+    const rows = [["Item", ...range.map(monthLabel), "Annual Avg"]];
     items.forEach(name => {
-      const cells = range.map(m => {
-        const avg = monthAvg(lookup, name, m);
-        return avg === null ? "" : avg.toFixed(2);
-      });
-      const yr = annualAvg(lookup, name);
-      cells.push(yr === null ? "" : yr.toFixed(2));
-      lines.push([`"${name.replace(/"/g, '""')}"`, ...cells].join(","));
+      const row = [name];
+      range.forEach(m => row.push(round2(monthAvg(lookup, name, m))));
+      row.push(round2(annualAvg(lookup, name)));
+      rows.push(row);
     });
-    const blob = new Blob([lines.join("\n")], { type: "text/csv" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = store ? `bc-basket-${store.replace(/\s+/g, "-").toLowerCase()}.csv` : "bc-basket-all-stores.csv";
-    a.click();
-    URL.revokeObjectURL(url);
+
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+
+    // Currency format on every price cell (everything except the header row and Item column)
+    const ref = XLSX.utils.decode_range(ws["!ref"]);
+    for (let r = 1; r <= ref.e.r; r++) {
+      for (let c = 1; c <= ref.e.c; c++) {
+        const cell = ws[XLSX.utils.encode_cell({ r, c })];
+        if (cell) cell.z = '"$"#,##0.00';
+      }
+    }
+
+    // Column widths
+    ws["!cols"] = [{ wch: 28 }, ...range.map(() => ({ wch: 16 })), { wch: 12 }];
+
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Monthly Prices");
+
+    const filename = store
+      ? `bc-basket-${store.replace(/\s+/g, "-").toLowerCase()}.xlsx`
+      : "bc-basket-all-stores.xlsx";
+    XLSX.writeFile(wb, filename);
   }
 
   let searchTimer;
@@ -529,7 +549,7 @@
     storeFilter.value = ""; itemSearch.value = ""; fromMonth.value = ""; toMonth.value = "";
     render();
   });
-  exportBtn.addEventListener("click", exportCSV);
+  exportBtn.addEventListener("click", exportExcel);
 
   async function init() {
     try {
