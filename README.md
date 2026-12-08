@@ -13,7 +13,7 @@ Link to legacy Website: https://bc-cisc4900.github.io/inflation-tracker/website/
 Link to current Website: https://bc-cisc4900.github.io/inflation-tracker
 
 ## Project Description
-BC-Basket is a Brooklyn College group project that tracks the weekly prices of essential grocery items across multiple stores and compares local grocery price trends over time. The goal of the project is to organize, store, and display grocery price data so users can observe weekly changes, monthly averages, and inflation-related trends.
+BC-Basket is a Brooklyn College group project that tracks the weekly prices of essential grocery items across multiple stores and compares local grocery price trends over time. The goal of the project is to organize, store, and display grocery price data so users can observe weekly changes, monthly averages, and inflation-related trends. The project was initially developed by a group during the Spring/Summer 2026 semesters and recently continued by our group during the Fall 2026 semester. We focused on improving the existing system, expanding the amount of stores covered, resolved backend hosting issues, and continue price collection.
 
 ### Team Members (Spring/Summer 2026)
 - Gabriel Krishtul — Project Manager, Database Architect
@@ -29,6 +29,11 @@ BC-Basket is a Brooklyn College group project that tracks the weekly prices of e
 - Seth Fernandez (Data Collection, Backend Developer)
 
 ## Repository Structure
+- `index.html` - Main public-facing website hosted through Github Pages and accessible via the current Bitly link(https://bit.ly/BC-Basket)
+- `index.old.html` - Original website design prior to Fall 2026
+- `v1.01.html` - earlier redesign version of the website with five-store coverage and CSV export
+- `version1.html` - Updated version of the redesigned website with eight-store coverage Excel export
+- `version2.html` - Alternative simplified website designed in response to the supervisor's feedback
 - `website/` - project website files
 - `grocery-importer/` - importer/backend-related files
 - `database/` - SQL schema, setup files, and queries
