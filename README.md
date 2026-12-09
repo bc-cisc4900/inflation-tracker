@@ -43,56 +43,145 @@ BC-Basket is a Brooklyn College group project that tracks the weekly prices of e
 
 ### Features
 - Weekly grocery price tracking
+- Tracks 33 common grocery items across eight grocery stores
 - Monthly average price calculation
 - Website display of grocery pricing data
 - Supabase database support
 - Grocery data import support through the `grocery-importer/` folder
 - Standardized substitution rules for comparable products
 - 12-month breakdown display showing the most recent monthly grocery price trends
-- Future improvement: reverse-sort the pivot table so the newest months appear first automatically
+- Filtering by store, item and montth range
+- Excel export of price live table
+- Chronological display of the monthly prices from oldest to newest
 - Documentation of methodology and workflow
 
 ### Installation Instructions
 See:
 - `docs/installation.md`
 - `database/db_setup_instructions.md`
+- `SETUP.md`
 
 ### Execution Instructions
 See:
 - `docs/execution.md`
+- `SETUP.md`
 
-### Technologies Used
+**The public website and backend are hosted online. Local setup is only required for development, data importing, testing, or maintenance**
+
+## Technologies Used
+
+### Frontend
+
 - HTML
 - CSS
 - JavaScript
+- SheetJS (Excel export)
+- GitHub Pages
+
+### Backend
+
 - Node.js
+- Express.js
+- Render
+
+### Database and Data Collection
 - Supabase
+- PostgreSQL
 - SQL
-- Git / GitHub
 - Google Sheets
-- Brooklyn College UNIX / web server environment
+- CSV files
+
+### Development and Version Control
+
+- Git/Github
 
 ### Database Note
-Earlier versions of this project used MariaDB/SkySQL. The final handoff version moved toward Supabase/PostgreSQL and Google Sheets as the main data workflow. Some older importer files may still reference MariaDB. Future groups should either update those scripts for Supabase/PostgreSQL or use the final spreadsheet/CSV workflow as the source of truth.
+Earlier versions of this project used MariaDB/SkySQL. The final handoff version moved toward Supabase/PostgreSQL and Google Sheets as the main data workflow.
+
+Google sheets is used to collect organize and review the weekly grocery price data before importing it into the database.
+
+The Node.js importer communicates directly with the PostgreSQL, while the Express backed retrieves stored grocery price data for the public website.
+
+Some older importer files may still reference MariaDB. Future groups should either update those scripts for Supabase/PostgreSQL or use the final spreadsheet/CSV workflow as the source of truth.
+
+## Hosting and Development
+
+###Frontend
+
+The frontend is hosted through GitHub Pages.
+
+The `index.html` file is the default access point for the public website that is connected to the current bitly link, so any changes must be made through this file in order to update the main website.
+
+### Backend
+
+The Express backend is hosted on Render, it connects to Supabase/PostgreSQL using securely configured environment variables.
+
+Any changes to the backend code must be deployed through Render manually. Importing additional grocery price data into Supabase doesn't require redeployment as the website retrieves the data when refreshed.
 
 ### Security Note
-Do not commit private database passwords, service role keys, `.env` files, or editable Google Sheet links to the repository. Public links should only provide view access unless the professor or project owner approves otherwise.
+Do not commit the following information to the repository:
 
-### Final Handoff Completed
+- Private database passwords
+- Supabase service role keys
+- Database connection credentials 
+- `.env` files
+- Editable Google Sheet links to the repository
+
+Private environment variables should be stored locally or configured securely through Render.
+
+Website users should only be able to see the data and filter the live table to their liking. Database imports and modifications should remain restricted to project members.
+
+Public documentation and spreadsheet links should provide view-only access unless otherwise approved by the project supervisor or owner.
+
+## Project Accomplishments
+
+### Spring/Summer 2026
+
+- Established the grocery price collection methodology.
 - Completed 14 weeks of grocery price collection.
-- Created final 12-Month Breakdown table.
-- Simplified website to focus on readable grocery price data.
-- Added hand-off document for future semester groups.
-- Updated setup and continuation instructions.
-- Prepared final presentation and demo video materials.
+- Created the original 12-Month Breakdown table.
+- Developed the initial project website.
+- Established the Supabase/PostgreSQL database workflow.
+- Created setup and continuation documentation.
+- Prepared the initial handoff for future semester groups.
+
+### Fall 2026
+
+- Continued grocery price collection and maintained historical data.
+- Expanded grocery store coverage from five to eight stores.
+- Updated the CSV importer to dynamically recognize stores.
+- Corrected database insertion issues involving new item and store relationships.
+- Configured and hosted the Express backend through Render.
+- Connected the publicly hosted frontend to the hosted backend.
+- Developed alternative frontend layouts based on supervisor feedback.
+- Implemented Excel export functionality
+- Explored opportunities to promote the project within the Brooklyn College community.
+- Prepared updated project documentation for future semester groups.
+
+## Community Outreach
+
+The Fall 2026 group began exploring ways to increase awareness of BC-Basket within the Brooklyn College community.
+
+Potential outreach opportunities include:
+
+- Brooklyn College Library.
+- Student Support Services and the Food Pantry.
+- Student organizations.
+- Campus flyers.
+- Social media.
+
+The purpose of this is to encourage people to better understand grocery price changes and the importance of grocery affordability.
+
 
 ### Current Project Status
 The project currently includes:
 - Final website hosted through GitHub Pages
+- Hosted express backend on Render
 - 14 weeks of collected grocery price data
 - Final 12-Month Breakdown table
 - Google Sheets workflow for data entry and review
 - Supabase/PostgreSQL database setup
+- Alternative frontend designs
 - SQL schema and sample queries
 - Documentation for setup, execution, methodology, testing, and future continuation
 - Hand-off document for the next semester group
