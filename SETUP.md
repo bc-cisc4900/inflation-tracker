@@ -62,7 +62,7 @@ Google Sheets is used to enter/review grocery prices. Supabase stores the struct
 
 Recommended columns:
 
-| Item | Category | Aldi | Key Food | Stop & Shop | Trader Joe's | Store Avg. | National Avg. |
+| Item | Category | Aldi | Fresh Direct | Key Food | Stop & Shop | Trader Joe's | Lidl | Target | Whole Foods | Store Avg. | National Avg. |
 -----------------------------------------------------------------------------------------------
 
 Guidelines:
