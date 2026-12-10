@@ -1,4 +1,4 @@
-# Grocery Inflation Tracker — Setup & Handoff Guide
+# BC-Basket (Grocery Inflation Tracker) — Setup & Handoff Guide
 
 ## Project Overview
 
@@ -10,6 +10,7 @@ Current tools:
 * **GitHub Pages** — hosts the website
 * **Supabase** — stores grocery price data
 * **Google Sheets** — used for price entry/review
+* **Render** - hosts the Express backend
 
 ---
 
@@ -18,11 +19,20 @@ Current tools:
 | Resource         | Link                  |
 | ---------------- | --------------------- |
 | GitHub Repo      | `https://github.com/bc-cisc4900/inflation-tracker`     |
-| Live Website     | `https://bc-cisc4900.github.io/inflation-tracker/`  |
+| GitHub Pages Website     | `https://bc-cisc4900.github.io/inflation-tracker/`  |
 | Supabase Project | `https://jwxxjeovkkmabwyrfgvh.supabase.co` |
-| Google Sheet     | `https://docs.google.com/spreadsheets/d/1-U6Gy8KI-ajH7He4ksQ9dPo6TluAoBy75tu9D4PhJR4/edit?usp=sharing`    |
+| Google Sheet     | `https://docs.google.com/spreadsheets/d/1br9FBX-B-Ebh7yxkTqOck3guEsI3zHw8vJ-ltU7RLDM/edit?gid=1691359563#gid=1691359563`    |
+| Render Dashboard | `	https://dashboard.render.com/` |
 
 ---
+## Prerequisites and Access
+
+Before continuing the project, make sure you have the following:
+* Git installed.
+* Node.js (a supported LTS release) and npm installed.
+* Access to the Supabase PostgreSQL database.
+* Access to the Google Sheets collection workbook.
+* Access to the existing Render service for backend maintenance.
 
 ## Local Setup
 
@@ -33,7 +43,7 @@ npm install
 npm run dev
 ```
 
-Create a `.env` file if needed:
+Create a `.env` file inside `grocery-importer`
 
 ```env
 VITE_SUPABASE_URL=https://jwxxjeovkkmabwyrfgvh.supabase.co
@@ -41,6 +51,8 @@ VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFz
 ```
 
 Do **not** upload `.env` files to GitHub.
+
+
 
 ---
 
@@ -71,6 +83,7 @@ To update the website:
 1. Push updated code to GitHub.
 2. Check the GitHub Pages branch/settings.
 3. Check GitHub Actions if deployment fails.
+4. Manually deploy latest commits on Render so changes show up on the main website.
 
 Useful places to check:
 
