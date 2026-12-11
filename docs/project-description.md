@@ -9,10 +9,13 @@ The project is designed to compare grocery prices across several stores and obse
 ## Stores
 The project currently focuses on stores such as:
 - Aldi
-- Key Food
+- Key Foods
 - Stop & Shop
 - Trader Joe’s
 - FreshDirect
+- Target
+- Lidl
+- Whole Foods
 
 Additional online vendors may be considered later if they improve the usefulness of the data.
 
