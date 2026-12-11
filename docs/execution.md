@@ -43,6 +43,7 @@ node import.js week3.csv 2026-11-01
 node import.js week4.csv 2026-11-01 --finalize
 ```
 The example is historical; do not rerun these imports unless correcting verified data. For a five-week collection month, import week 4 without --finalize and add --finalize to week 5 instead. This calculates and stores the monthly averages. If correcting a previously finalized month, verify the affected values and recalculate the averages using the supported finalization workflow.
+
 5. Check the import output for inserted, updated, and skipped records. Investigate unexpected counts or skipped entries before continuing. If adding stores, confirm the store exists in the database, the importer supports its header, and the item/store links can be created correctly.
 6. Run the verification query in the Database section. For 33 items and eight stores, expect 264 monthly records when coverage is complete. Check nonpositive values as well as missing fields and compare suspicious values with the original spreadsheet.
 7. Refresh the public website and confirm the new month, monthly averages, percentage changes, store and item filters, and Excel export work correctly. The current public version displays months oldest to newest. No manual Render redeployment is normally needed.
